@@ -1,16 +1,39 @@
-# This is a sample Python script.
+import requests
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+# response=requests.get("https://httpbin.org/get")
+# print(response.content)
 
+# response=requests.post("https://httpbin.org/post",data="Test data",headers={"h1":"Test Title"})
+# print(response.text)
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+# def get_coin_price(coin):
+#     coin=coin.lower().replace(" ","-")
+#     url=f"https://api.coinmarketcap.com/data-api/v3/cryptocurrency/market-pairs/latest?slug={coin}&start=1&limit=1"
+#
+#     headers={
+#         "User-Agent":"Mozilla/5.0",
+#         "Accept":"application/json"
+#     }
+#
+#     response=requests.get(url,headers=headers)
+#
+#     if response.status_code!=200:
+#         return "False coin name or API is blocked"
+#     data=response.json()
+#
+#     try:
+#         price=data["data"]["marketPairs"][0]["price"]
+#         return price
+#     except:
+#         return "Cannot find coin"
+#
+# coin=input("Enter the coin name: ")
+# result=get_coin_price(coin)
+# print("\nResult: ",result)
 
-
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+data={
+    "username":"Mirhuseyn",
+    "password":"ruhi1234"
+}
+response=requests.post("https://httpbin.org/post",data=data)
+print(response.text)
